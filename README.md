@@ -4,4 +4,4 @@ Cartografía 3D interactiva del barrio Transportadores, Florencia (Caquetá, Col
 
 Ver en línea: https://cristianorozco02.github.io/barrio-transportadores/
 
-Fuentes: IGAC (cartografía 1:1.000 y catastro), © colaboradores de OpenStreetMap (ODbL), Overture Maps, GeoNames, Google Maps (consulta).
+Fuentes: imagen satelital Esri World Imagery (Vantor, enero de 2026), IGAC (cartografía 1:1.000 y catastro), © colaboradores de OpenStreetMap (ODbL), Overture Maps, GeoNames, Google Maps (consulta).
