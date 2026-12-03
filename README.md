@@ -6,6 +6,16 @@ Cartografía 3D interactiva del barrio Transportadores, Florencia (Caquetá, Col
 
 Ver en línea: https://cristianorozco02.github.io/barrio-transportadores/
 
-Fuentes: imagen satelital Esri World Imagery (Vantor, enero de 2026), IGAC (cartografía 1:1.000, curvas de nivel y catastro), © colaboradores de OpenStreetMap (ODbL), Overture Maps, GeoNames, Google Maps (consulta).
+## Qué tiene
 
-Incluye las calles en todas las vistas, la Cancha Sintética La Selección y el Polideportivo Nuevo Horizonte dibujados en su sitio, y un botón de «mi ubicación» para orientarse en el barrio.
+- **El límite llega hasta el caño El Despeje** e incluye la manzana de la cancha La Selección (14 manzanas, 7,16 ha). Según los habitantes, el barrio limita con El Bosque, Nueva Florencia, El Rosal y Nuevo Horizonte.
+- **Las problemáticas que cuentan los habitantes**, marcadas en el mapa con colores fuertes y explicadas en la pestaña «Problemas»:
+  1. Casas sobre un antiguo humedal: la zona húmeda junto al caño y el agua bajo las casas.
+  2. El caño El Despeje lleva aguas residuales, por eso va en color oscuro.
+  3. Llegan habitantes de calle de otros barrios. No se marca en el mapa porque no se informó un sitio fijo.
+- **Botón «Habitantes del barrio»** con los audios de María Narváez, Mercedes y Andrés: un toque reproduce el audio y otro lo pausa.
+- Las calles en todas las vistas, la Cancha Sintética La Selección y el Polideportivo Nuevo Horizonte dibujados en su sitio, y un botón de «mi ubicación» para orientarse en el barrio.
+
+Los audios están en la carpeta `audios/` en dos formatos: WebM (Opus, el original de WhatsApp) y MP3 para los navegadores que no leen Opus.
+
+Fuentes: testimonios de habitantes del barrio (diciembre de 2026), imagen satelital Esri World Imagery (Vantor, enero de 2026), IGAC (cartografía 1:1.000, curvas de nivel y catastro), © colaboradores de OpenStreetMap (ODbL), Overture Maps, GeoNames, Google Maps (consulta) y Pardo Rozo, Díaz Quintana y Mosquera Quiroga (2024), revista *Equidad y Desarrollo*.
