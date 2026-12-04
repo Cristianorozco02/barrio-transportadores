@@ -13,7 +13,7 @@ Ver en línea: https://cristianorozco02.github.io/barrio-transportadores/
   1. Casas sobre un antiguo humedal: la zona húmeda junto al caño y el agua bajo las casas.
   2. El caño El Despeje lleva aguas residuales, por eso va en color oscuro.
   3. Llegan habitantes de calle de otros barrios. No se marca en el mapa porque no se informó un sitio fijo.
-- **Botón «Habitantes del barrio»** con los audios de María Narváez, Mercedes y Andrés: un toque reproduce el audio y otro lo pausa.
+- **Botón «Habitantes del barrio»** con los audios de María Narváez, Mercedes y Andrés: un toque reproduce el audio y otro lo pausa. Debajo de cada audio está su transcripción, para leerla cuando no se puede escuchar; mientras suena, se resalta la frase que va diciendo.
 - Las calles en todas las vistas, la Cancha Sintética La Selección y el Polideportivo Nuevo Horizonte dibujados en su sitio, y un botón de «mi ubicación» para orientarse en el barrio.
 
 Los audios están en la carpeta `audios/` en dos formatos: WebM (Opus, el original de WhatsApp) y MP3 para los navegadores que no leen Opus.

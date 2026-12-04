@@ -148,6 +148,24 @@ button{font:inherit;color:inherit}
 .hab-row.on .hab-ico .pa{display:block}
 .hab-row.carga .hab-ico svg{animation:geoEspera .7s ease-in-out infinite alternate}
 .hab-seek{display:block;width:calc(100% - 20px);margin:2px 10px 0;accent-color:var(--c);cursor:pointer}
+/* transcripción bajo cada audio: se abre con un botón y resalta la frase que va sonando */
+.hab-row{--ct:var(--c)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hab-row{--ct:color-mix(in srgb,var(--c) 55%,#fff)}}
+:root[data-theme="dark"] .hab-row{--ct:color-mix(in srgb,var(--c) 55%,#fff)}
+.hab-txb{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0 6px;padding:6px 10px 6px 8px;border:0;border-radius:8px;background:none;color:var(--ct);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.hab-txb:hover{background:var(--chip)}
+.hab-row.on .hab-txb:hover{background:var(--panel)}
+.hab-txb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hab-txb .chev{width:13px;height:13px;transition:transform .2s}
+.hab-txb[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.hab-tx{position:relative;margin:4px 8px 4px;max-height:min(16em,38vh);overflow-y:auto;overscroll-behavior:contain;padding:10px 13px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);font-size:13.5px;line-height:1.55;color:var(--ink)}
+.hab-tx[hidden]{display:none}
+.hab-tx p{margin:0 0 .6em}
+.hab-tx p:last-child{margin-bottom:0}
+.hab-tx span{border-radius:3px;transition:background-color .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hab-tx span.ahora{background:rgba(127,127,127,.2);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.hab-tx i.nc{color:var(--muted)}
 .hab-foot{margin:0;padding:9px 16px 13px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 .hab-foot a{color:var(--accent);font-weight:650}
 
@@ -496,7 +514,7 @@ h1{margin:0;font-family:var(--f-display);font-stretch:118%;font-weight:850;font-
     <header class="hab-head">
       <p class="k">Testimonios · diciembre de 2026</p>
       <h2 id="habT">Habitantes del barrio Transportadores</h2>
-      <p id="habD">Toca un nombre para escuchar su audio; tócalo otra vez para pausar.</p>
+      <p id="habD">Toca un nombre para escuchar su audio; tócalo otra vez para pausar. Debajo de cada audio puedes leer lo que dice.</p>
       <button class="x" id="habX" type="button" aria-label="Cerrar">×</button>
     </header>
     <ul class="hab-list" id="habList"></ul>
@@ -1761,6 +1779,8 @@ if (ST.humedad) $('#hum-casas').textContent = nf.format(ST.humedad.casas);
 
 /* ---------------- habitantes del barrio: audios ---------------- */
 // Cada audio está en dos formatos: WebM (Opus, el original de WhatsApp) y MP3 para los navegadores que no leen Opus.
+// Transcripción de cada audio: [segundo en que empieza, frase], por párrafos. Revisada a mano sobre tres transcripciones automáticas (Whisper).
+const TX = {"maria-narvaez":[[[0.0,"Muy buenos días. Mi nombre es María Narváez y habito en el barrio Los Transportadores desde hace 20 años."],[11.7,"En ese tiempo no había muchas casas que estaban construidas, porque había muy poca gente; apenas estaban organizando ese barrio."],[23.6,"Y ese barrio siempre ha tenido mucha humedad, porque ahí había muchas lagunas y se empozaba mucho el agua."],[32.7,"Entonces, a medida que ha ido pasando el tiempo, ya fueron construyendo."]],[[39.0,"Actualmente es un barrio muy tranquilo, donde habitamos todas las personas que vivimos en el barrio."],[49.1,"Pero hay dos problemáticas que existen actualmente en el barrio."]],[[55.5,"Una es que en todas las casas se presenta mucha humedad, debido a que antiguamente eran puras lagunas y ha sido relleno."],[65.5,"Entonces hay mucha humedad en las paredes: se soplan las paredes y el piso también se sopla."]],[[76.8,"Y otra problemática son los olores del caño."],[84.0,"En el caño son aguas residuales, y botan también muchas basuras y mucha contaminación."],[94.0,"Entonces los olores son desagradables en tiempo de verano, porque casi no llueve y no tiene [no se entiende]."],[102.6,"Entonces los olores son desagradables."],[106.8,"Eso es como la problemática que hay actualmente. Gracias."]]],"mercedes":[[[0.0,"Hola, muy buenas tardes. Mi nombre es Mercedes Llanos. Llevo 25 años viviendo en el barrio Los Transportadores."],[8.9,"Recién llegamos a vivir en este barrio, había poquitas casas; éramos muy poquitas familias."],[15.7,"Yo vivo acá cerca al caño, como a una cuadra, más o menos, del caño."]],[[22.5,"Y bueno, este caño siempre nos ha perjudicado bastante por los malos olores que él emite, por las alcantarillas que le caen a él, y pues no tiene buen desagüe."],[32.6,"Entonces, pues, siempre se empoza, y las aguas residuales ahí nos causan muy malos olores a las personas que vivimos cerca a él."]],[[40.9,"Otra de las problemáticas que tenemos aquí en este barrio es que, pues, bueno, tenemos dos puentes."],[46.8,"El puente principal, que se le llama aquí por el puente amarillo, que es por donde entran los carros, pero el alumbrado es bastante escaso."],[55.7,"Esa parte es bastante oscura."],[58.3,"Comunica con el barrio 17 de Enero, y pues ahí queda la zona verde del parque, y es bastante oscuro."],[68.1,"Entonces, pues, al otro lado se hacen muchos muchachos, bueno, a hacer muchas actividades diferentes, y a veces le causa a uno miedo hasta pasar por ahí."]],[[78.5,"Y el otro puente es un puente peatonal que se hizo ya bastantes años, como unos 22 años que se hizo ese puente, que también comunica con el barrio 17 de Enero."],[90.9,"Y es un puente peatonal, pero entonces ya está en demasiado mal estado: él ya se está cayendo por pedazos."],[98.0,"Y pues, como el caño, cuando se crece, va haciendo como huecos a las orillas, entonces el puente poquito a poco se ha ido deteriorando."],[107.2,"Y pues uno pasa por ahí a pie, porque es solamente peatonal, como les decía."],[112.2,"Pasa uno a pie por ahí y el puente se mueve, se hamaquea demasiado."]],[[117.3,"Entonces, no sé si de pronto hubiera la oportunidad de hacer otro puente por otra vía alterna, para desembotellar el barrio por el lado de acá, el 17 de Enero."],[130.6,"Pues esas serían como las problemáticas más duras que tenemos en este momento en este barrio."],[137.7,"Les agradecería que de pronto tuvieran en cuenta el barrio para algún proyecto, para algo, para mejoramiento de estas situaciones."]]],"andres":[[[0.0,"Muy buenas tardes, soy Andrés Vargas, soy residente aquí en el barrio Transportadores."],[11.6,"Un barrio muy tranquilo para poder vivir, convivir con nuestros vecinos, aunque tiene ciertas problemáticas que dañan un poquito el barrio."]],[[26.6,"Una de esas es las vías: unas vías muy malas, tienen muchos huecos; eso daña mucho los carros, las motos… En fin, una calle horrible."]],[[42.4,"Por otro lado, tenemos el caño también: a veces bota un olor insoportable, que la verdad es muy feo vivir con ese tipo de olor, porque pues prácticamente pasa por un lado de nuestras viviendas."],[66.7,"Y pues eso es todo."],[72.9,"Y también a veces se inunda, pero bueno, son temas que la alcaldía y en sí… tiene que tener en cuenta."]]]};
 const HAB = [
   { id: 'maria-narvaez', nombre: 'María Narváez', ini: 'MN', dur: 112, c: '#C2255C' },
   { id: 'mercedes', nombre: 'Mercedes', ini: 'M', dur: 150, c: '#7048E8' },
@@ -1779,8 +1799,58 @@ HAB.forEach(h => {
   Object.assign(h, { li, btn: li.querySelector('.hab-play'), seek: li.querySelector('.hab-seek'), time: li.querySelector('.hab-txt span'), a: null, pend: 0, quiere: false });
   h.btn.addEventListener('click', () => toggleHab(h));
   h.seek.addEventListener('input', () => { const a = audioOf(h), v = +h.seek.value; if (a.readyState >= 1) a.currentTime = v; else h.pend = v; habUI(h); });
+  if (TX[h.id]) armarTx(h, TX[h.id]);
   habUI(h);
 });
+// Transcripción: un botón la abre o la cierra; mientras suena el audio se resalta la frase que va diciendo.
+function armarTx(h, pars) {
+  h.li.insertAdjacentHTML('beforeend', `<button type="button" class="hab-txb" aria-expanded="false" aria-controls="tx-${h.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10.5h16M4 15h11M4 19.5h7"/></svg><span>Leer la transcripción</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` +
+    `<div class="hab-tx" id="tx-${h.id}" role="region" tabindex="0" aria-label="Transcripción del audio de ${esc(h.nombre)}" hidden></div>`);
+  const b = h.li.querySelector('.hab-txb'), box = h.li.querySelector('.hab-tx');
+  pars.forEach(par => {
+    const p = document.createElement('p');
+    par.forEach(([t, s], i) => {
+      const sp = document.createElement('span'); sp.dataset.t = t;
+      s.split(/(\[[^\]]+\])/).forEach(x => {   // «[no se entiende]» va en gris
+        if (!x) return;
+        if (x[0] !== '[') { sp.append(x); return; }
+        const n = document.createElement('i'); n.className = 'nc'; n.textContent = x; sp.append(n);
+      });
+      if (i) p.append(' ');
+      p.append(sp);
+    });
+    box.appendChild(p);
+  });
+  Object.assign(h, { txb: b, box, sents: [...box.querySelectorAll('span')], cur: -1, hold: 0 });
+  h.ts = h.sents.map(s => +s.dataset.t);
+  b.addEventListener('click', () => {
+    const abrir = box.hidden;
+    box.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir));
+    b.querySelector('span').textContent = abrir ? 'Ocultar la transcripción' : 'Leer la transcripción';
+    if (!abrir) return;
+    h.hold = 0; seguirTx(h, true);
+    // que el texto recién abierto quede a la vista dentro del panel (sin esconder el botón)
+    const pan = $('#hab'), r = box.getBoundingClientRect(), rp = pan.getBoundingClientRect();
+    const d = Math.min(r.bottom - rp.bottom + 12, r.top - rp.top - 56);
+    if (d > 0) pan.scrollBy({ top: d, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  // si la persona mueve el texto con la mano, se deja de seguir el audio un momento
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => box.addEventListener(ev, () => { h.hold = Date.now() + 6000; }, { passive: true }));
+}
+function seguirTx(h, forzar) {
+  const a = h.a, t = a && a.readyState >= 1 ? a.currentTime : h.pend, suena = !!a && !a.paused;
+  let i = -1;
+  if (suena || t > 0.5) { i = 0; while (i + 1 < h.ts.length && h.ts[i + 1] <= t + 0.2) i++; }
+  if (i !== h.cur) {
+    if (h.cur >= 0) h.sents[h.cur].classList.remove('ahora');
+    if (i >= 0) h.sents[i].classList.add('ahora');
+    h.cur = i; forzar = forzar || suena;
+  }
+  if (!forzar || i < 0 || h.box.hidden || Date.now() < h.hold) return;
+  const el = h.sents[i], box = h.box, arriba = el.offsetTop, abajo = arriba + el.offsetHeight;
+  if (arriba < box.scrollTop + 6 || abajo > box.scrollTop + box.clientHeight - 6)
+    box.scrollTo({ top: Math.max(0, arriba - box.clientHeight * 0.3), behavior: reduceMotion ? 'auto' : 'smooth' });
+}
 function audioOf(h) {
   if (h.a) return h.a;
   const a = h.a = new Audio();
@@ -1824,6 +1894,7 @@ function habUI(h) {
   h.time.textContent = t > 0.5 ? `${mmss(t)} / ${mmss(Math.round(h.dur))}` : mmss(Math.round(h.dur));
   if (document.activeElement !== h.seek) h.seek.value = String(Math.floor(t));
   $('#habBtn').classList.toggle('sonando', HAB.some(o => o.a && !o.a.paused));
+  if (h.sents) seguirTx(h, false);
 }
 function openHab(focus) {
   $('#hab').hidden = false; $('#habBtn').setAttribute('aria-expanded', 'true'); $('#habBtn').classList.add('visto');
